@@ -1,0 +1,321 @@
+/* Réinitialisation de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+html {
+    scroll-behavior: smooth; /* Permet le défilement fluide lors du clic sur les liens
+*/
+}
+/* Barre de navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #77B5FE;
+    /* background-color: #111; */
+    color: #fff;
+    padding: 20px 50px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+.programme-img{
+
+text-align: center;
+padding: 20px;
+
+
+}
+.programme-img a {
+
+padding: 15px;
+text-decoration: none;
+
+}
+
+.programme-img a:hover{
+
+border-color: #77B5FE;
+
+
+}
+
+.navbar .logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+.navbar .logo span {
+    color: #005C96;
+}
+.navbar ul {
+    display: flex;
+    list-style: none;
+}
+.navbar ul li {
+    margin-left: 20px;
+}
+.navbar ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+.navbar ul li a:hover {
+    color: #ff3333;
+}
+/* Conteneur du Diaporama (Slider) */
+.slider-container {
+    margin-top: 74px; /* Évite que la navbar fixe ne cache le haut du slider */
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    overflow: hidden;
+    background-color: #77B5FE;
+}
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    z-index: 1;
+    filter: brightness(1.3); /* Augmente la luminosité de 30% */
+}
+.slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(50%); /* Assombrit l'image pour rendre le texte lisible */
+}
+/* Contenu textuel sur le Slider */
+.slide-content {
+    position: absolute;
+    bottom: 15%;
+    left: 10%;
+    color: #fff;
+    z-index: 3;
+    max-width: 600px;
+}
+.slide-content h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+.slide-content p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+.slide-content .btn {
+    display: inline-block;
+    background-color: #005C96;
+    color: #fff;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+.slide-content .btn:hover {
+    background-color: #cc0000;
+}
+/* Flèches de navigation */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    font-size: 24px;
+    padding: 15px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+.arrow:hover {
+    background-color: rgba(255, 51, 51, 0.8);
+}
+.prev { left: 20px; }
+.next { right: 20px; }
+/* Sélecteurs (Dots) */
+.dots-container {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+.dot {
+    width: 15px;
+    height: 15px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.dot.active, .dot:hover {
+    background-color: #ff3333;
+}
+/* Sections de contenu */
+.content-section {
+    padding: 100px 50px;
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.text-center {
+    text-align: center;
+}
+.content-section h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #111;
+}
+.content-section p {
+    font-size: 18px;
+    color: #555;
+    max-width: 800px;
+    line-height: 1.6;
+}
+.bg-light {
+    background-color: #f9f9f9;
+}
+
+/* la partie du classement des images pour la page émission */
+
+/* la partie des icones */
+.reseaux-sociaux {
+  display: flex;
+  gap: 15px; /* Espace entre les deux icônes */
+}
+
+.icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%; /* Rend le bouton rond */
+  color: white;
+  font-size: 24px;
+  text-decoration: none;
+  text-align: right;
+  transition: transform 0.2s ease; /* Animation fluide au survol */
+}
+
+.icone:hover {
+    text-align: right;
+  transform: scale(1.1); /* Grossit légèrement quand on passe la souris */
+}
+
+.whatsapp {
+    text-align: right;
+  background-color: #25D366; /* Vert officiel WhatsApp */
+}
+
+.youtube {
+    text-align: right;
+  background-color: #FF0000; /* Rouge officiel YouTube */
+}
+
+/* Pied de page */
+footer {
+    background: #77B5FE;
+    color: white;
+    padding-top: 50px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 0 8% 40px;
+}
+
+.footer-section h3 {
+    margin-bottom: 15px;
+    color: #005C96;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 8px;
+}
+
+.footer-section a {
+    color: #ddd;
+    text-decoration: none;
+}
+
+.footer-section a:hover {
+    color: #FF0000;
+    text-decoration: none;
+}
+
+.socials {
+    margin-top: 15px;
+    display: flex;
+    gap: 15px;
+}
+
+.socials a {
+    background: rgba(255,255,255,0.1);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.socials a:hover {
+    background: #e91e63;
+}
+
+.suggestion-form {
+    display: flex;
+    margin-top: 10px;
+}
+
+.suggestion-form input {
+    padding: 10px;
+    border: none;
+    border-radius: 8px 0 0 8px;
+    flex: 1;
+}
+
+.suggestion-form button {
+    padding: 10px 15px;
+    border: none;
+    background: #005C96;
+    color: white;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px;
+    background: #1a252f;
+    font-size: 0.9rem;
+}

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Lien vers Font Awesome (via CDNJS) -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="css/Style.css">
+    <title>Kin_Actu_TV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+            font-family: sans-serif;
+            background-color: #ffffff; /* Fond normal pour le reste du site */
+        }
+
+        /* --- CONTENEUR DU DIAPORAMA AVEC FOND DE NOËL --- */
+        #accueil.slider-container {
+            position: relative;
+            overflow: hidden; /* Bloque la neige et les sapins à l'intérieur du diaporama */
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+        }
+
+        /* Canvas pour les étoiles et la neige : limité au diaporama */
+        #christmas-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 15; /* La neige passe devant les diapositives */
+        pointer-events: none; /* Permet toujours de cliquer sur les boutons et flèches */
+    }
+
+        /* --- GUIRLANDE LUMINEUSE EN HAUT DU DIAPORAMA --- */
+        .garland {
+            position: absolute;
+            top: -5px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .bulb {
+            width: 14px;
+            height: 22px;
+            border-radius: 50%;
+            position: relative;
+            animation: twinkle 1.5s infinite alternate;
+        }
+
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 3px;
+            width: 8px;
+            height: 6px;
+            background: #222;
+            border-radius: 2px;
+        }
+
+        .bulb:nth-child(4n+1) { background: #ff3b3b; box-shadow: 0 5px 20px #ff3b3b; animation-delay: 0s; }
+        .bulb:nth-child(4n+2) { background: #ffd700; box-shadow: 0 5px 20px #ffd700; animation-delay: 0.4s; }
+        .bulb:nth-child(4n+3) { background: #2ecc71; box-shadow: 0 5px 20px #2ecc71; animation-delay: 0.8s; }
+        .bulb:nth-child(4n+4) { background: #3498db; box-shadow: 0 5px 20px #3498db; animation-delay: 1.2s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* --- PAYSAGE DE SAPINS EN BAS DU DIAPORAMA --- */
+        .forest {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .snow-ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 25px;
+            background: linear-gradient(to top, #dce6f2, #ffffff);
+            border-top-left-radius: 50% 15px;
+            border-top-right-radius: 50% 15px;
+        }
+
+       /* Contenu des diapositives au premier plan du diaporama */
+        .slide, .slide-content, .arrow, .dots-container {
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre de navigation -->
+    <header class="navbar">
+        <div class="logo">Kin Actu<span>Télévision</span></div>
+        <nav>
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#programmes">Programmes</a></li>
+                <li><a href="#replays">Replays</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Section Accueil avec le Diaporama (Slider) et le Décor de Noël -->
+    <section id="accueil" class="slider-container">
+        
+        <!-- Décor de Noël uniquement ici -->
+        <div class="garland" id="garland"></div>
+        <canvas id="christmas-canvas"></canvas>
+        <div class="forest">
+            <svg viewBox="0 0 1200 220" preserveAspectRatio="none" style="width: 100%; height: 100%;">
+                <g fill="#0d2b1d">
+                    <polygon points="80,200 130,60 180,200" />
+                    <polygon points="280,200 340,40 400,200" />
+                    <polygon points="550,200 600,70 650,200" />
+                    <polygon points="820,200 880,30 940,200" />
+                    <polygon points="1050,200 1100,65 1150,200" />
+                </g>
+                <g fill="#16422c">
+                    <polygon points="20,200 65,110 110,200" />
+                    <polygon points="30,145 65,70 100,145" />
+                    <polygon points="180,200 235,95 290,200" />
+                    <polygon points="195,135 235,50 275,135" />
+                    <polygon points="420,200 475,105 530,200" />
+                    <polygon points="435,140 475,60 515,140" />
+                    <polygon points="680,200 740,90 800,200" />
+                    <polygon points="695,135 740,45 785,135" />
+                    <polygon points="930,200 985,100 1040,200" />
+                    <polygon points="945,140 985,55 1025,140" />
+                </g>
+            </svg>
+            <div class="snow-ground"></div>
+        </div>
+
+        <!-- Diapositive 1 -->
+        <div class="slide active">
+            <img src="MyPictures/Bull.jpg.jfif" alt="Série Événement">
+            <div class="slide-content">
+                <h2>La Nouvelle Série Événement</h2>
+                <p>Ne manquez pas le premier épisode de notre thriller.</p>
+                <a href="#programmes" class="btn">Voir la bande-annonce</a>
+            </div>
+        </div>
+        <!-- Diapositive 2 -->
+        <div class="slide">
+            <img src="MyPictures/Le JT.png" alt="Infos en Direct">
+            <div class="slide-content">
+                <h2>Le Journal de 20h30</h2>
+                <p>Toute l'actualité décryptée en direct par nos experts et envoyés spéciaux.</p>
+                <a href="https://www.youtube.com/@serievdouze" target="_blank" class="btn">Regarder le Direct</a>
+            </div>
+        </div>
+        <!-- Diapositive 3 -->
+        <div class="slide">
+            <img src="MyPictures/Catch.jpg" alt="Instant catch">
+            <div class="slide-content">
+                <h2>Grande Soirée du Catch</h2>
+                <p>Retrouvez John Cena, The Undertaker, Oba Femi, Brock Lesnar et les autres.</p>
+                <a href="#contact" class="btn">Abonnez-vous aux alertes</a>
+            </div>
+        </div>
+        <!-- Flèches de navigation -->
+        <button class="arrow prev">❮</button>
+        <button class="arrow next">❯</button>
+        <!-- Sélecteurs (Points / Dots) -->
+        <div class="dots-container">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+        </div>
+    </section>
+
+    <!-- Section Programmes -->
+    <section id="programmes" class="content-section text-center">
+        <h2>Grille des Programmes</h2>
+        <p>Découvrez ce qui vous attend cette semaine sur notre chaîne. Des émissions, des documentaires, des films, des dessins animés et du sport pour toute la famille.</p>
+        <div class="programme-img">
+            <a href="Emission.html"><img src="MyPictures/Le peuple d'abord.png" alt="Le peuple d'abord" height="150" width="300"></a>
+            <a href="Emission.html"><img src="MyPictures/Bull.jpg" alt="Masolo na ba syndicats" height="150" width="300"></a>
+            <br>
+            <br>
+            <a href="Emission.html"><img src="MyPictures/Tranche matinale.png" alt="Etat des lieux" height="150" width="300"></a>
+            <a href="Emission.html"><img src="MyPictures/Catch.jpg" alt="Panza sekele" height="150" width="300"></a>        
+        </div>
+    </section>
+
+    <!-- Section Replays -->
+    <section id="replays" class="content-section text-center bg-light">
+        <h2>Nos Replays</h2>
+        <p>Vous avez manqué le Journal ? Retrouvez la rediffusion à partir de 23h et 07h.</p>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="content-section text-center">
+        <h2>Contactez-nous</h2>
+        <p>Une question, une remarque ou envie de participer à l'une de nos émissions ? Écrivez-nous dès maintenant.</p>
+        <p>
+            Tél: +243 961995819
+        </p>
+    </section>
+
+    <!-- Pied de page avec propositions et icônes de réseaux sociaux -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>À propos de nous</h3>
+                <p>Votre chaîne de référence pour une meilleure visibilité, du contenu en exclusivité et une équipe hors-pair.</p>
+                 <!-- Ajoute l'adresse de l'entreprise, le numero de telephone et l'adresse e-mail professionnelle. -->
+                <div class="socials">
+                <!-- ici, c'est pour les comptes des reseaux sociaux. Il faudra mettre les liens de chaque reseau. -->
+                    <a href="https://maps.app.goo.gl/q41t5YkioH3RbwQX9" title="Localisation" target="_blank"><img src="MyPictures/Google_maps_logo (2).png" alt="Google Maps" width="50" height="50"></a>
+                    <a href="https://chat.whatsapp.com/KLhY1vz0pjH5mHqHmtic2E" target="_blank"><i class="fab fa-facebook-f"> <img src="MyPictures/WhatsApp.png" alt="" width="50" height="50"></i></a>
+                    <a href="https://www.youtube.com/@serievdouze" target="_blank"><i class="fab fa-facebook-f"> <img src="MyPictures/youtube.png" alt="" width="50" height="50"></i></a>
+                    <a href="#"><i class="fab fa-instagram"> <img src="MyPictures/facebook (1).png" alt="" width="50" height="50"></i></a>
+                    <a href="#"><i class="fab fa-instagram"> <img src="MyPictures/twitter.png" alt="" width="50" height="50"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="#accueil">Haut de page</a></li>
+                    <li><a href="#emission.html">Nos émissions</a></li>
+                    <li><a href="#replays">Replays</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Vos Propositions</h3>
+                <p>Une idée ou une suggestion ?</p>
+                <form onsubmit="envoyerProposition(event)" class="suggestion-form">
+                    <input type="text" placeholder="Votre suggestion..." required>
+                    <button type="submit">Envoyer</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+    <!-- Gardez ici vos balises <script> existantes (diaporama + animation neige/guirlande) -->
+    <script src="JS/script.js"></script>
+
+</body>
+</html>
